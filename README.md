@@ -77,9 +77,9 @@ def authenticate_and_authorize(roles_required=[]):
                 user = next((k for k, v in users.items() if v == user_token), None)
                 if user in roles and any(role in roles_required for role in roles[user]):
                     return func(*args, **kwargs)
-                return jsonify({"message": "Authentication or authorization failed"}), 401
-            return wrapper
-        return decorator
+            return jsonify({"message": "Authentication or authorization failed"}), 401
+        return wrapper
+    return decorator
 
 @app.route('/protected', methods=['GET'])
 @authenticate_and_authorize()
